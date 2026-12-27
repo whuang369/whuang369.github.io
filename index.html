@@ -5,132 +5,99 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Harry Huang</title>
     <link rel="icon" href="src/images/favicon.JPG" type="image/JPG">
+    <link rel="stylesheet" href="src/css/site.css">
     <style>
-        :root {
-            --text: #1a1a1a;
-            --muted: #666;
-            --rule: #e5e5e5;
-            --link: #8b1a1a;
-            --link-hover: #c0392b;
+        .home {
+            max-width: 1320px;
+            display: grid;
+            grid-template-columns: clamp(250px, 25vw, 336px) minmax(0, 1fr);
+            column-gap: clamp(22px, 2.5vw, 40px);
+            padding-inline: clamp(24px, 12vw - 84px, 72px);
+            padding-bottom: 0;
         }
-        * { box-sizing: border-box; }
-        body {
-            font-family: "Charter", "Georgia", "Times New Roman", serif;
-            font-size: 15px;
-            line-height: 1.55;
-            color: var(--text);
-            background: #fff;
-            margin: 0;
-            padding: 0;
-        }
-        a { color: var(--link); text-decoration: none; }
-        a:hover { color: var(--link-hover); text-decoration: underline; }
-        .wrap {
-            max-width: 880px;
-            margin: 0 auto;
-            padding: 36px 28px 48px;
-        }
-        nav {
-            font-family: "Helvetica Neue", Arial, sans-serif;
-            font-size: 13px;
-            color: var(--muted);
-            border-bottom: 1px solid var(--rule);
-            padding-bottom: 10px;
-            margin-bottom: 28px;
-            display: flex;
-            justify-content: flex-end;
-            gap: 18px;
-        }
-        nav a { color: var(--muted); }
-        nav a:hover { color: var(--link); }
-        .header {
-            display: flex;
-            gap: 28px;
-            align-items: flex-start;
-            margin-bottom: 26px;
-        }
-        .header .photo img {
-            width: 150px;
-            height: 150px;
-            object-fit: cover;
-            border-radius: 4px;
-        }
-        .header .info h1 {
-            font-family: "Charter", "Georgia", serif;
-            font-size: 26px;
-            font-weight: 600;
-            margin: 0 0 6px 0;
-            line-height: 1.2;
-        }
-        .header .info .affil {
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.5;
-        }
-        .header .info .contact {
-            margin-top: 10px;
-            font-size: 13px;
-            color: var(--muted);
-        }
-        .header .info .contact a { margin-right: 10px; }
-        h2 {
-            font-family: "Charter", "Georgia", serif;
-            font-size: 17px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--text);
-            border-bottom: 1px solid var(--rule);
-            padding-bottom: 4px;
-            margin: 28px 0 12px;
-        }
-        section p {
-            margin: 0 0 10px 0;
-            text-align: justify;
-        }
-        .opportunity-note {
-            width: fit-content;
-            max-width: 100%;
-            margin: 0 auto 26px;
-            padding: 9px 22px;
-            border: 1px solid #efc3bf;
-            border-radius: 999px;
-            background: linear-gradient(135deg, #fff6f5, #fbe3e1);
-            box-shadow: 0 3px 12px rgba(139, 26, 26, 0.12);
-            color: var(--link);
-            font: 600 14px "Helvetica Neue", Arial, sans-serif;
+        .details { padding-top: 0; }
+        .profile {
+            padding-right: min(3vw, 40px);
             text-align: center;
         }
-        .opportunity-note p { margin: 0; }
-        /* A pulsing "open" dot before the sentence. */
-        .opportunity-note p::before {
-            content: "";
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            margin-right: 10px;
+        .portrait {
+            display: block;
+            width: min(100%, 256px);
+            height: auto;
             border-radius: 50%;
-            vertical-align: 1px;
-            background: #d1242f;
-            animation: note-pulse 2s ease-out infinite;
+            margin: 0 auto 18px;
         }
-        @keyframes note-pulse {
-            0% { box-shadow: 0 0 0 0 rgba(209, 36, 47, 0.45); }
-            70%, 100% { box-shadow: 0 0 0 7px rgba(209, 36, 47, 0); }
+        .profile h1 { font-size: clamp(1.375rem, 2vw, 1.6875rem); }
+        .profile h1 span {
+            font-size: 0.8em;
+            font-weight: 400;
+            letter-spacing: normal;
         }
-        @media (prefers-reduced-motion: reduce) {
-            .opportunity-note p::before { animation: none; box-shadow: 0 0 0 4px rgba(209, 36, 47, 0.18); }
+        [lang="zh-Hans"] { white-space: nowrap; }
+        .contact {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin-top: 12px;
+        }
+        .contact a {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: #000;
+        }
+        .contact a:hover, .contact a:focus-visible { background: #ffeded; }
+        .contact a:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 1px;
+        }
+        .affil {
+            margin-top: 12px;
+            color: var(--muted);
+            font: clamp(0.8125rem, 1.125vw, 0.875rem)/1.65 var(--sans);
+        }
+        .affil strong { color: var(--text); font-weight: 500; }
+        .intro {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            padding-top: 16px;
+            container-type: inline-size;
+        }
+        .intro p { margin: 0; text-wrap: pretty; }
+        .intro b, .intro strong { font-weight: 600; }
+        #research ul { padding-left: 1.3em; margin: 10px 0; }
+        #research li { padding-left: 0.2em; text-wrap: pretty; }
+        #research li + li { margin-top: 10px; }
+        #about a, #research .refs, .interests a, .interests span { display: inline-block; }
+        #research a { font-size: 0.9375rem; white-space: nowrap; }
+        .opportunity-note {
+            align-self: center;
+            padding: 4px 9px;
+            border: 1px solid #b32d2d;
+            border-radius: 4px;
+            background: #ffeded;
+            color: var(--link);
+            font: 500 0.9375rem/1.4 var(--sans);
+            text-align: center;
+            text-wrap: balance;
+        }
+        @container (max-width: 32rem) {
+            .opportunity-note { max-width: 18em; }
         }
         .pub-list {
             list-style: none;
             padding: 0;
             margin: 0;
             counter-reset: pub;
+            line-height: 1.5;
         }
         .pub-list li {
             position: relative;
-            padding-left: 28px;
-            margin-bottom: 14px;
+            padding-left: 32px;
+            margin-bottom: 20px;
             counter-increment: pub;
         }
         .pub-list li::before {
@@ -141,37 +108,51 @@
             color: var(--muted);
             font-variant-numeric: tabular-nums;
         }
-        .pub-title { font-weight: 600; }
-        .pub-authors { color: var(--text); }
-        .pub-authors .me { text-decoration: underline; }
+        .pub-title { font-weight: 650; text-wrap: balance; }
+        .pub-list li:target .pub-title, .pub-list li:target::before { color: var(--link); }
+        .pub-authors, .pub-venue { font-size: 1rem; text-wrap: pretty; }
+        .pub-authors .me { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
         .pub-venue { color: var(--muted); font-style: italic; }
-        .pub-links { font-size: 13px; }
+        .pub-links { font-size: 0.9375rem; }
         .edu-item {
             display: flex;
-            gap: 12px;
+            gap: 16px;
             align-items: center;
-            margin-bottom: 10px;
+            margin-bottom: 16px;
         }
         .edu-item img {
-            width: 36px;
-            height: 36px;
+            width: 44px;
+            height: 44px;
             object-fit: cover;
             border-radius: 50%;
             flex-shrink: 0;
         }
         .edu-item .edu-text {
-            line-height: 1.4;
-            font-size: 14px;
+            line-height: 1.5;
+            font-size: 1rem;
         }
-        .edu-item .edu-text .school { font-weight: 600; }
-        .edu-item .edu-text .meta { color: var(--muted); font-size: 13px; }
+        .edu-item .school {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            column-gap: 12px;
+            font-weight: 650;
+            font-size: 1.0625rem;
+        }
+        .school a { font-size: 0.9375rem; font-weight: 500; }
+        .edu-item .edu-text .meta { color: var(--muted); font-size: 0.9375rem; }
+        #token-usage {
+            margin-top: 36px;
+            border-top: 1px solid var(--rule);
+            padding-top: 28px;
+        }
         .token-heatmap {
             --th-0: #eff2f5;
             --th-none: #d0d7de;
             position: relative;
             margin-bottom: 12px;
-            font-family: "Helvetica Neue", Arial, sans-serif;
-            font-size: 12px;
+            font-family: var(--sans);
+            font-size: 0.8125rem;
             color: var(--muted);
         }
         .token-heatmap:empty { min-height: 300px; }
@@ -211,7 +192,7 @@
         .th-foot .th-legend { gap: 3px; }
         .th-legend i:first-of-type { margin-left: 3px; }
         .th-legend i:last-of-type { margin-right: 3px; }
-        section p.th-note { text-align: center; }
+        .th-note { text-align: center; font-size: 1rem; }
         .th-tip {
             position: absolute;
             z-index: 1;
@@ -234,138 +215,159 @@
             border: 5px solid transparent;
             border-top-color: var(--text);
         }
-        footer {
-            margin-top: 36px;
-            padding-top: 12px;
-            border-top: 1px solid var(--rule);
-            font-size: 12px;
-            color: var(--muted);
-            text-align: center;
+        @media (min-width: 768px) and (min-height: 640px) {
+            .identity { position: sticky; top: 32px; }
         }
-        @media screen and (max-width: 640px) {
-            .wrap { padding: 24px 18px 32px; }
-            .header { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
-            .header .info h1 { font-size: 22px; }
-            nav { flex-wrap: wrap; justify-content: center; }
-            section p { text-align: left; }
-            .opportunity-note { border-radius: 14px; }
+        @media (max-width: 767px) {
+            .home { display: block; padding-inline: 18px; }
+            .profile { padding: 0; margin-bottom: 24px; }
+            .portrait { width: 168px; margin-bottom: 14px; }
+            .affil, .contact { margin-top: 10px; }
+            .intro { padding-top: 4px; }
         }
     </style>
 </head>
 <body>
-    <div class="wrap">
-        <nav>
-            <a href="https://whuang369.com">Home</a>
-            <a href="https://whuang369.com/blog">Blog</a>
-            <a href="Courses.html">Courses</a>
-            <a href="src/docs/resume.pdf">CV</a>
-        </nav>
-
-        <div class="header">
-            <div class="photo">
-                <img src="src/images/Smilephoto.jpg" alt="Harry Huang">
-            </div>
-            <div class="info">
-                <h1>Harry Huang (黄问远)</h1>
+    <header class="wrap home">
+        <div class="profile">
+            <div class="identity">
+                <img class="portrait" src="src/images/Smilephoto.jpg" alt="Harry Huang" width="1334" height="1334">
+                <h1>Harry Huang <span lang="zh-Hans">(黄问远)</span></h1>
                 <div class="affil">
-                    Undergraduate, Mathematics &amp; Computer Science<br>
-                    University of Wisconsin&ndash;Madison
+                    Undergraduate<br>
+                    Mathematics &amp; Computer Science<br>
+                    <strong>University of Wisconsin&ndash;Madison</strong>
                 </div>
                 <div class="contact">
-                    <a href="mailto:wenyuanhuang369@gmail.com">Email</a>
-                    <a href="https://github.com/whuang369" target="_blank" rel="noopener">GitHub</a>
-                    <a href="https://www.linkedin.com/in/harry-wenyuan-huang-078061311/" target="_blank" rel="noopener">LinkedIn</a>
-                    <a href="https://x.com/whuang369" target="_blank" rel="noopener">Twitter</a>
-                    <a href="https://scholar.google.com/citations?user=Z5je9WUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a>
+                    <a href="mailto:wenyuanhuang369@gmail.com" aria-label="Email" title="Email">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M3 3h18a3 3 0 0 1 3 3v.25l-12 7-12-7V6a3 3 0 0 1 3-3ZM0 8.5l12 7 12-7V18a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/whuang369" target="_blank" rel="noopener" title="GitHub">
+                        <img src="src/images/github.png" alt="GitHub" width="24" height="24">
+                    </a>
+                    <a href="https://www.linkedin.com/in/harry-wenyuan-huang-078061311/" target="_blank" rel="noopener" title="LinkedIn">
+                        <img src="src/images/linkedin.png" alt="LinkedIn" width="24" height="24">
+                    </a>
+                    <a href="https://x.com/whuang369" target="_blank" rel="noopener" title="Twitter">
+                        <img src="src/images/twitter.png" alt="Twitter" width="27" height="27">
+                    </a>
+                    <a href="https://scholar.google.com/citations?user=Z5je9WUAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 0 0 10l4.5 3.75a8 8 0 0 1 15 0L24 10Z"/>
+                            <circle cx="12" cy="16.75" r="7"/>
+                        </svg>
+                    </a>
                 </div>
             </div>
         </div>
 
-        <aside class="opportunity-note">
-            <p>I am applying to PhD/MS programs or research positions for Fall 2027!</p>
-        </aside>
-
-        <section id="token-usage" aria-label="Token usage">
-            <div class="token-heatmap" data-src="src/data/token-usage.json"></div>
-            <p class="th-note">Above is my token usage. Let me know if you find me vibing too little today :-)</p>
-        </section>
-
-        <section>
-            <h2>About</h2>
-            <p>
-                I am Harry Huang (Wenyuan Huang, 黄问远), a senior majoring in Mathematics and Computer Science at the University of Wisconsin&ndash;Madison. I was previously a <b>Visiting Student Researcher at the <a href="https://sky.cs.berkeley.edu/" target="_blank" rel="noopener">UC Berkeley Sky Computing Lab</a></b>.
-                My research interests include various topics on <b>large language models</b> &mdash; specifically <b>agents, continual learning, and LLM reasoning</b> &mdash; along with a strong passion for Operating Systems and Machine Learning Systems.
+        <div class="intro">
+            <p id="about">
+                I am Harry Huang (Wenyuan Huang, <span lang="zh-Hans">黄问远</span>), a senior majoring in Mathematics and Computer Science at the University of Wisconsin&ndash;Madison. I was previously a <b>Visiting Student Researcher at the <a href="https://sky.cs.berkeley.edu/" target="_blank" rel="noopener">UC Berkeley Sky Computing Lab</a></b>.
             </p>
-            <p>
-                I am an active competitive programmer (ICPC and OI). I won three NOIP (CSP-S) First Prizes prior to college and was a member of the <b>champion team of the 2024 ICPC NCNA Regional</b> (see <a href="https://www.cs.wisc.edu/2024/12/02/uw-madison-team-places-first-at-regional-icpc/">school news</a>). I previously served as a co-coach of the UW&ndash;Madison ICPC team for the 2025&ndash;2026 season (see <a href="https://www.cs.wisc.edu/2025/12/11/icpc-and-van-melkelbeek-regional-champs/">school news</a>).
+
+            <section id="research" aria-label="Research interests">
+                <p>I study how language and multimodal agents learn from experience in open-ended environments.</p>
+                <ul>
+                    <li>
+                        <strong>Robust verifiers.</strong>
+                        We can often recognize a better solution even when we don&rsquo;t know the best one.
+                        I&rsquo;m interested in building verifiers that measure what agents actually achieve in their environments so they can learn from their own experiments.
+                        <a href="https://frontier-cs.org/" target="_blank" rel="noopener">[FrontierCS]</a>
+                    </li>
+                    <li>
+                        <strong>Minimal agent harnesses.</strong>
+                        Inspired by <em>The Bitter Lesson</em>, I want to give agents control over their own context and let them learn what to discard, what to compress, and when to revisit a promising idea.
+                        <span class="refs">
+                            <a href="https://huanzhimao.com/GeoGuessr-Bench/" target="_blank" rel="noopener">[GeoGuesser Bench]</a>
+                            <a href="https://frontier-cs.org/" target="_blank" rel="noopener">[FrontierCS]</a>
+                        </span>
+                    </li>
+                </ul>
+                <p>I also worked on data-efficient reinforcement learning. <a href="https://arxiv.org/abs/2605.14350" target="_blank" rel="noopener">[DRATS]</a></p>
+            </section>
+
+            <p class="interests">
+                Outside of research, I&rsquo;ve spent years competing in programming contests. I also have hobbies in music and sports.
+                See <a href="CompetitiveProgramming.html">Competitive Programming</a> and <a href="Miscellaneous.html">Miscellaneous</a> for more.
             </p>
-        </section>
 
-        <section>
-            <h2>Publications</h2>
-            <ol class="pub-list">
-                <li>
-                    <div class="pub-title">Distributionally Robust Multi-Task Reinforcement Learning via Adaptive Task Sampling</div>
-                    <div class="pub-authors">Nicholas E. Corrado, <span class="me">Wenyuan Huang</span>, Josiah P. Hanna.</div>
-                    <div class="pub-venue">Neural Information Processing Systems (NeurIPS), 2026.</div>
-                    <div class="pub-venue">&#127942; Best Paper Award in Automated RL Workshop @ RLC, 2026 (Oral).</div>
-                    <div class="pub-links">
-                        <a href="https://arxiv.org/abs/2605.14350" target="_blank" rel="noopener">arXiv:2605.14350</a>
-                    </div>
-                </li>
-                <li>
-                    <div class="pub-title">GeoGuesser Bench: Benchmarking Vision-Language Agents on Interactive Geolocation</div>
-                    <div class="pub-authors">Huanzhi Mao, Yichuan Wang, Michael Koo, <span class="me">Wenyuan Huang</span>, Huy Doan, Jinghan Xia, Ziyao Wang, Joseph E. Gonzalez.</div>
-                    <div class="pub-venue">arXiv preprint, 2026.</div>
-                    <div class="pub-links">
-                        <a href="https://arxiv.org/abs/2611.02698" target="_blank" rel="noopener">arXiv:2611.02698</a>
-                    </div>
-                </li>
-                <li>
-                    <div class="pub-title">FrontierCS 2: A Benchmark for Computer Science R&amp;D</div>
-                    <div class="pub-authors">FrontierCS Team, including <span class="me">Wenyuan Huang</span>.</div>
-                    <div class="pub-venue">arXiv preprint, 2026.</div>
-                    <div class="pub-links">
-                        <a href="https://arxiv.org/abs/2610.29932" target="_blank" rel="noopener">arXiv:2610.29932</a>
-                    </div>
-                </li>
-                <li>
-                    <div class="pub-title">FrontierCS: Evolving Challenges for Evolving Intelligence</div>
-                    <div class="pub-authors">FrontierCS Team, including <span class="me">Wenyuan Huang</span>.</div>
-                    <div class="pub-venue">International Conference on Machine Learning (ICML), 2026.</div>
-                    <div class="pub-links">
-                        <a href="https://arxiv.org/abs/2512.15699" target="_blank" rel="noopener">arXiv:2512.15699</a>
-                    </div>
-                </li>
-            </ol>
-        </section>
+            <aside class="opportunity-note">
+                I am applying to PhD/MS programs or research positions for Fall 2027!
+            </aside>
+        </div>
+    </header>
 
-        <section>
-            <h2>Education</h2>
-            <div class="edu-item">
-                <img src="src/images/uwmlogo.png" alt="UW-Madison">
-                <div class="edu-text">
-                    <div class="school">University of Wisconsin&ndash;Madison</div>
-                    <div>B.Sc. in Mathematics (Honors); B.Sc. in Computer Science (Honors)</div>
-                    <div class="meta">Jan 2024 &ndash; May 2027 (expected)</div>
+    <div class="wrap details">
+        <main>
+            <section>
+                <h2>Publications</h2>
+                <ol class="pub-list">
+                    <li id="drats">
+                        <div class="pub-title">Distributionally Robust Multi-Task Reinforcement Learning via Adaptive Task Sampling</div>
+                        <div class="pub-authors">Nicholas E. Corrado, <span class="me">Wenyuan Huang</span>, Josiah P. Hanna.</div>
+                        <div class="pub-venue">Neural Information Processing Systems (NeurIPS), 2026.</div>
+                        <div class="pub-venue">&#127942; Best Paper Award in Automated RL Workshop @ RLC, 2026 (Oral).</div>
+                        <div class="pub-links">
+                            <a href="https://arxiv.org/abs/2605.14350" target="_blank" rel="noopener">arXiv:2605.14350</a>
+                        </div>
+                    </li>
+                    <li id="geoguesser">
+                        <div class="pub-title">GeoGuesser Bench: Benchmarking Vision-Language Agents on Interactive Geolocation</div>
+                        <div class="pub-authors">Huanzhi Mao, Yichuan Wang, Michael Koo, <span class="me">Wenyuan Huang</span>, Huy Doan, Jinghan Xia, Ziyao Wang, Joseph E. Gonzalez.</div>
+                        <div class="pub-venue">arXiv preprint, 2026.</div>
+                        <div class="pub-links">
+                            <a href="https://arxiv.org/abs/2611.02698" target="_blank" rel="noopener">arXiv:2611.02698</a>
+                        </div>
+                    </li>
+                    <li id="frontiercs-2">
+                        <div class="pub-title">FrontierCS 2: A Benchmark for Computer Science R&amp;D</div>
+                        <div class="pub-authors">FrontierCS Team, including <span class="me">Wenyuan Huang</span>.</div>
+                        <div class="pub-venue">arXiv preprint, 2026.</div>
+                        <div class="pub-links">
+                            <a href="https://arxiv.org/abs/2610.29932" target="_blank" rel="noopener">arXiv:2610.29932</a>
+                        </div>
+                    </li>
+                    <li id="frontiercs">
+                        <div class="pub-title">FrontierCS: Evolving Challenges for Evolving Intelligence</div>
+                        <div class="pub-authors">FrontierCS Team, including <span class="me">Wenyuan Huang</span>.</div>
+                        <div class="pub-venue">International Conference on Machine Learning (ICML), 2026.</div>
+                        <div class="pub-links">
+                            <a href="https://arxiv.org/abs/2512.15699" target="_blank" rel="noopener">arXiv:2512.15699</a>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Education</h2>
+                <div class="edu-item">
+                    <img src="src/images/uwmlogo.png" alt="UW-Madison">
+                    <div class="edu-text">
+                        <div class="school">
+                            University of Wisconsin&ndash;Madison
+                            <a href="Courses.html">Courses Taken</a>
+                        </div>
+                        <div>B.Sc. in Mathematics (Honors); B.Sc. in Computer Science (Honors)</div>
+                        <div class="meta">Jan 2024 &ndash; May 2027 (expected)</div>
+                    </div>
                 </div>
-            </div>
-            <div class="edu-item">
-                <img src="src/images/nfls.jpeg" alt="NFLS">
-                <div class="edu-text">
-                    <div class="school">Nanjing Foreign Language School</div>
-                    <div class="meta">Sep 2016 &ndash; Jun 2022</div>
+                <div class="edu-item">
+                    <img src="src/images/nfls.jpeg" alt="NFLS">
+                    <div class="edu-text">
+                        <div class="school">Nanjing Foreign Language School</div>
+                        <div class="meta">Sep 2016 &ndash; Jun 2022</div>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <section>
-            <h2>Beyond Academics</h2>
-            <p>
-                I enjoy sports (badminton, swimming, ice skating, and bouldering) and music.
-                I started playing piano at 4 and began learning the cello in college. After nearly three years of orchestral experience, I currently serve as the <b>principal cellist of the UW&ndash;Madison All-University String Orchestra</b>.
-            </p>
-        </section>
+            <section id="token-usage" aria-label="Token usage">
+                <div class="token-heatmap" data-src="src/data/token-usage.json"></div>
+                <p class="th-note">Above is my token usage. Let me know if you find me vibing too little today :-)</p>
+            </section>
+        </main>
 
         <footer>
             &copy; Harry Huang. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.

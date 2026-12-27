@@ -1,0 +1,71 @@
+/* Source Serif 4, Latin variable fonts from Fontsource (OFL-1.1). */
+@font-face {
+    font-family: "Source Serif 4";
+    src: url("../fonts/source-serif-4/latin.woff2") format("woff2");
+    font-weight: 200 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Source Serif 4";
+    src: url("../fonts/source-serif-4/latin-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 200 900;
+    font-display: swap;
+}
+:root {
+    --text: #1a1a1a;
+    --muted: #666;
+    --rule: #e5e5e5;
+    --link: #8b1a1a;
+    --link-hover: #c0392b;
+    --sans: "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+    font-family: "Source Serif 4", Georgia, "Songti SC", serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--text);
+    background: #fff;
+    margin: 0;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+:target { scroll-margin-top: 16px; }
+.wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 28px 48px;
+}
+nav {
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    margin-bottom: 24px;
+}
+h1, h2 { font-weight: 650; line-height: 1.2; }
+h1 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    letter-spacing: -0.025em;
+    margin: 0 0 6px;
+}
+h2 {
+    font-size: 1.4375rem;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+    margin: 34px 0 16px;
+}
+section p { margin: 0 0 12px; }
+footer {
+    margin-top: 36px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-align: center;
+    text-wrap: balance;
+}
+@media screen and (max-width: 640px) {
+    .wrap { padding: 24px 18px 32px; }
+}

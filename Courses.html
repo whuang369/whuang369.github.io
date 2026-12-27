@@ -5,67 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Courses · Harry Huang</title>
     <link rel="icon" href="src/images/favicon.JPG" type="image/JPG">
+    <link rel="stylesheet" href="src/css/site.css">
     <style>
         :root {
-            --text: #1a1a1a;
-            --muted: #666;
-            --rule: #e5e5e5;
-            --link: #8b1a1a;
-            --link-hover: #c0392b;
             --accent: #8b6f1a;
         }
-        * { box-sizing: border-box; }
-        body {
-            font-family: "Charter", "Georgia", "Times New Roman", serif;
-            font-size: 15px;
-            line-height: 1.55;
-            color: var(--text);
-            background: #fff;
-            margin: 0;
-            padding: 0;
-        }
-        a { color: var(--link); text-decoration: none; }
-        a:hover { color: var(--link-hover); text-decoration: underline; }
-        .wrap {
-            max-width: 880px;
-            margin: 0 auto;
-            padding: 36px 28px 48px;
-        }
-        nav.top {
-            font-family: "Helvetica Neue", Arial, sans-serif;
-            font-size: 13px;
-            color: var(--muted);
-            border-bottom: 1px solid var(--rule);
-            padding-bottom: 10px;
-            margin-bottom: 28px;
-            display: flex;
-            justify-content: flex-end;
-            gap: 18px;
-        }
-        nav.top a { color: var(--muted); }
-        nav.top a:hover { color: var(--link); }
-        h1 {
-            font-family: "Charter", "Georgia", serif;
-            font-size: 26px;
-            font-weight: 600;
-            margin: 0 0 6px 0;
-            line-height: 1.2;
-        }
+        .lede, .semester, .course-detail .course-body { font-size: 1rem; }
         .lede {
             color: var(--muted);
-            font-size: 14px;
             margin-bottom: 24px;
-        }
-        h2 {
-            font-family: "Charter", "Georgia", serif;
-            font-size: 17px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--text);
-            border-bottom: 1px solid var(--rule);
-            padding-bottom: 4px;
-            margin: 28px 0 12px;
         }
         .semester-grid {
             display: grid;
@@ -76,8 +24,7 @@
             margin-bottom: 6px;
         }
         .semester h3 {
-            font-family: "Charter", "Georgia", serif;
-            font-size: 14px;
+            font-size: 0.9375rem;
             font-weight: 600;
             color: var(--muted);
             text-transform: uppercase;
@@ -90,7 +37,6 @@
             margin: 0;
         }
         .semester ul li {
-            font-size: 14px;
             margin-bottom: 3px;
             line-height: 1.45;
         }
@@ -110,40 +56,23 @@
         .course-detail:last-child { border-bottom: none; }
         .course-detail .course-head {
             font-weight: 600;
-            font-size: 14.5px;
             margin-bottom: 4px;
         }
         .course-detail .course-head a { color: var(--text); }
-        .course-detail .course-head a:hover { color: var(--link); }
+        .course-detail .course-head a:hover, .course-detail:target .course-head { color: var(--link); }
         .course-detail .course-body {
-            font-size: 14px;
             color: #333;
             text-align: justify;
         }
-        footer {
-            margin-top: 36px;
-            padding-top: 12px;
-            border-top: 1px solid var(--rule);
-            font-size: 12px;
-            color: var(--muted);
-            text-align: center;
-        }
         @media screen and (max-width: 640px) {
-            .wrap { padding: 24px 18px 32px; }
             .semester-grid { grid-template-columns: 1fr; }
-            nav.top { flex-wrap: wrap; justify-content: center; }
             .course-detail .course-body { text-align: left; }
         }
     </style>
 </head>
 <body>
     <div class="wrap">
-        <nav class="top">
-            <a href="https://whuang369.com">Home</a>
-            <a href="https://whuang369.com/blog">Blog</a>
-            <a href="Courses.html">Courses</a>
-            <a href="src/docs/resume.pdf">CV</a>
-        </nav>
+        <nav aria-label="Main"><a href="index.html">&larr; Home</a></nav>
 
         <h1>Courses</h1>
         <div class="lede">
@@ -153,6 +82,14 @@
         <section>
             <h2>By Semester</h2>
             <div class="semester-grid">
+                <div class="semester">
+                    <h3>2026 Fall</h3>
+                    <ul>
+                        <li>CS 640 &mdash; Introduction to Computer Networks</li>
+                        <li>MATH 632 &mdash; Introduction to Stochastic Processes</li>
+                    </ul>
+                </div>
+
                 <div class="semester">
                     <h3>2026 Spring</h3>
                     <ul>
@@ -269,14 +206,14 @@
             <div class="course-detail" id="math541">
                 <div class="course-head">MATH 541 &mdash; Modern Algebra (Honors)</div>
                 <div class="course-body">
-                    Abstract algebra: basic set theory, group theory (with group actions), ring theory, Euclidean domains, PIDs, and congruence problems via CRT. Mostly followed Prof. Chenxi Wu's lecture notes. <a href="https://whuang369.com/blog/categories/Mathematics/Abstract-Algebra/">Related blog posts</a>.
+                    Abstract algebra: basic set theory, group theory (with group actions), ring theory, Euclidean domains, PIDs, and congruence problems via CRT. Mostly followed Prof. Chenxi Wu's lecture notes.<span hidden> <a href="https://whuang369.com/blog/categories/Mathematics/Abstract-Algebra/">Related blog posts</a>.</span>
                 </div>
             </div>
 
             <div class="course-detail" id="math551">
                 <div class="course-head">MATH 551 &mdash; Elementary Topology (Honors)</div>
                 <div class="course-body">
-                    Point-set topology: set theory, topology on metric spaces, then general topology. <a href="https://whuang369.com/blog/categories/Mathematics/Topology/">Related blog posts</a>.
+                    Point-set topology: set theory, topology on metric spaces, then general topology.<span hidden> <a href="https://whuang369.com/blog/categories/Mathematics/Topology/">Related blog posts</a>.</span>
                 </div>
             </div>
 

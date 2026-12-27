@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competitive Programming · Harry Huang</title>
+    <link rel="icon" href="src/images/favicon.JPG" type="image/JPG">
+    <link rel="stylesheet" href="src/css/site.css">
+    <style>
+        h3, h4 {
+            margin: 20px 0 4px;
+            font-size: 1.125rem;
+            font-weight: 650;
+            line-height: 1.35;
+        }
+        p, .path li { text-wrap: pretty; }
+        .intro {
+            padding: 16px clamp(12px, 3vw, 22px) 18px;
+            border-left: 3px solid var(--link);
+            background: #fbf9f8;
+            font-size: 1rem;
+        }
+        .intro > h3 { margin: 0 0 10px; color: var(--link); }
+        .intro > :last-child { margin-bottom: 0; }
+        details { margin: -6px 0 8px; }
+        summary {
+            width: fit-content;
+            padding-block: 4px;
+            color: var(--link);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        summary:hover { color: var(--link-hover); }
+        summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+        details p { margin: 4px 0 12px 1.1em; }
+        .path {
+            --stage-width: 11.5rem;
+            --gap: 1.625rem;
+            padding: 0;
+            margin: 14px 0 20px;
+            list-style: none;
+            line-height: 1.45;
+        }
+        .path li {
+            position: relative;
+            display: grid;
+            grid-template-columns: var(--stage-width) 1fr;
+            column-gap: 18px;
+            align-items: center;
+        }
+        .path li + li { margin-top: var(--gap); }
+        .path li + li::before {
+            content: "↓" / "";
+            position: absolute;
+            bottom: 100%;
+            width: var(--stage-width);
+            text-align: center;
+            color: var(--link);
+            font: 1.25rem/var(--gap) var(--sans);
+        }
+        .path strong {
+            display: grid;
+            place-items: center;
+            align-self: stretch;
+            padding: 8px 10px;
+            border: 1px solid #dfd3d0;
+            border-radius: 4px;
+            background: #fff;
+            text-align: center;
+            text-wrap: balance;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        @media (max-width: 640px) {
+            .path { --stage-width: 100%; }
+            .path li { grid-template-columns: 1fr; row-gap: 6px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <nav aria-label="Main"><a href="index.html">&larr; Home</a></nav>
+
+        <main>
+            <h1>Competitive Programming</h1>
+
+            <section id="icpc">
+                <h2>ICPC</h2>
+                <div class="intro">
+                    <h3>What is ICPC?</h3>
+                    <p>The <a href="https://icpc.global/">International Collegiate Programming Contest</a> (ICPC) is a worldwide programming competition for college students. Teams of three have five hours to solve as many problems as possible. A typical contest has 10&ndash;13 problems covering data structures, algorithms, and other topics in theoretical computer science. (They&rsquo;re like LeetCode problems, but much harder!)</p>
+                    <p>The team that solves the most problems wins. If there is a tie, the team with the lower total time (see below) wins. Each team usually has just one computer. While one teammate is coding, the other two can work on printed materials.</p>
+                    <details>
+                        <summary>How does ICPC break ties?</summary>
+                        <p>If two teams solve the same number of problems, the team with the lower <a href="https://nc.na.icpc.global/rules/">total time</a> ranks higher. For each solved problem, count the minutes from the start of the contest to the first accepted submission, then add 20&nbsp;minutes for each earlier rejected submission on that problem. Compilation errors and unsolved problems don&rsquo;t count.</p>
+                        <p>Add these times across all solved problems. If the totals are still tied, the team that submitted its last accepted solution earlier ranks higher.</p>
+                    </details>
+
+                    <h4>How teams advance in North America</h4>
+                    <ol class="path" role="list" aria-label="North America&rsquo;s route to the World Finals">
+                        <li>
+                            <strong>Regional</strong>
+                            <span>Each university is assigned to a <a href="https://na.icpc.global/regionals/">region</a> based on its location. For example, UW&ndash;Madison is in North Central North America (NCNA). Each region sends several teams to the North America Championship (NAC), with at most one team per university.</span>
+                        </li>
+                        <li>
+                            <strong>North America Championship (NAC)</strong>
+                            <span>The NAC is usually held at the University of Central Florida in Orlando. Teams from across North America attend, and about 20 teams advance to the World Finals.</span>
+                        </li>
+                        <li>
+                            <strong>ICPC World Finals</strong>
+                            <span>Qualifiers (usually known as "World Final Candidates") from around the world compete in a different host city each year. There are 4 gold medals, 4 silver medals, and 4 bronze medals.</span>
+                        </li>
+                    </ol>
+
+                    <h4>ICPC at UW&ndash;Madison</h4>
+                    <p>Prof. Dieter van Melkebeek founded UW&ndash;Madison&rsquo;s ICPC program in 2001 and has led it ever since. <a href="https://www.cs.wisc.edu/2025/12/11/icpc-and-van-melkelbeek-regional-champs/">[UW&ndash;Madison article]</a> Here is a direct link to the <a href="https://pages.cs.wisc.edu/~dieter/ICPC/">official UW&ndash;Madison ICPC homepage</a>.</p>
+                </div>
+
+                <h3>My experience at UW&ndash;Madison</h3>
+                <p>I was on the team that won the 2024 ICPC NCNA Regional <a href="https://www.cs.wisc.edu/2024/12/02/uw-madison-team-places-first-at-regional-icpc/">[school news]</a>. In 2025&ndash;26, I coached UW&ndash;Madison&rsquo;s ICPC teams alongside Prof. Dieter van Melkebeek. I designed the placement test and led most of the training sessions <a href="https://pages.cs.wisc.edu/~dieter/ICPC/25-26/">[school news]</a>.</p>
+            </section>
+
+            <section id="oi">
+                <h2>OI</h2>
+                <div class="intro">
+                    <h3>What is OI?</h3>
+                    <p>OI stands for Olympiad in Informatics. OI contests are competitive programming contests for K&ndash;12 students. OI and ICPC cover similar topics, but the mathematics involved in OI is generally more appropriate for K&ndash;12 students (see <a href="https://oi-wiki.org/">OI Wiki</a> for a list of topics).</p>
+                    <p>Another difference between OI and ICPC is how solutions are scored. OI problems allow partial credit, meaning that even if your solution is less efficient than the official one, you can still earn points.</p>
+                    <p>There are many different OI contests. Take the "world final" of OI, the <a href="https://ioinformatics.org/page/contests/10">International Olympiad in Informatics</a> (IOI), as an example: each country can send up to four teenage students. They compete individually over two days, with five hours to solve three problems each day.</p>
+
+                    <h4>United States</h4>
+                    <p>The <a href="https://usaco.org/index.php?page=details">USA Computing Olympiad</a> (USACO) selects the U.S. team. Everyone starts in Bronze. Students who score high enough move up one division at a time through Silver, Gold, and Platinum.</p>
+                    <ol class="path" role="list" aria-label="U.S. team selection for the IOI">
+                        <li>
+                            <strong>Bronze</strong>
+                            <span>Students who meet the contest&rsquo;s Bronze cutoff advance to Silver. A perfect score earns immediate promotion.</span>
+                        </li>
+                        <li>
+                            <strong>Silver</strong>
+                            <span>Students who meet the contest&rsquo;s Silver cutoff advance to Gold. A perfect score earns immediate promotion.</span>
+                        </li>
+                        <li>
+                            <strong>Gold</strong>
+                            <span>Students who meet the contest&rsquo;s Gold cutoff advance to Platinum. A perfect score earns immediate promotion.</span>
+                        </li>
+                        <li>
+                            <strong>Platinum</strong>
+                            <span>USACO invites the top U.S. competitors to the <a href="https://usaco.org/">US Open</a> based on their results across the season&rsquo;s three online contests.</span>
+                        </li>
+                        <li>
+                            <strong>US Open</strong>
+                            <span>About 24 students qualify for summer camp as IOI finalists based on their scores across all four contests. The US Open carries the most weight.</span>
+                        </li>
+                        <li>
+                            <strong>Summer camp</strong>
+                            <span>The four IOI finalists who perform best in the camp contests earn spots on the U.S. IOI team.</span>
+                        </li>
+                    </ol>
+
+                    <h4>China</h4>
+                    <p>Students can enter CSP-J (Junior), CSP-S (Senior), or both. Each has two rounds. The Senior track leads to the National Olympiad in Informatics in Provinces (NOIP), which used to have its own <a href="https://www.noi.cn/gs/xw/zj/2018-08-22/715226.shtml">junior and senior divisions</a>.</p>
+                    <ol class="path" role="list" aria-label="How China selects its IOI team">
+                        <li>
+                            <strong>CSP-J/S Round 1</strong>
+                            <span>Both tracks usually start with a written test on algorithms and reading code. Each province sets a <a href="https://www.noi.cn/xw/2026-09-24/934543.shtml">cutoff for each track</a>.</span>
+                        </li>
+                        <li>
+                            <strong>CSP-J/S Round 2</strong>
+                            <span>Students who qualify solve programming problems on a computer. Scores from CSP-S Round 2 help determine who can enter NOIP.</span>
+                        </li>
+                        <li>
+                            <strong>NOIP</strong>
+                            <span>High school students across China solve the same set of problems. Each province uses NOIP scores to select students for its team trials.</span>
+                        </li>
+                        <li>
+                            <strong>Provincial team trials</strong>
+                            <span>Each province has its own selection process. Some provinces send around 15 students to NOI.</span>
+                        </li>
+                        <li>
+                            <strong>NOI</strong>
+                            <span>Provincial teams compete at the National Olympiad in Informatics (NOI). Each year, around 50 of the highest-ranked gold medalists join the national training team.</span>
+                        </li>
+                        <li>
+                            <strong>National training team</strong>
+                            <span>Training contests narrow the field from 50 students to 30.</span>
+                        </li>
+                        <li>
+                            <strong>China Team Selection</strong>
+                            <span>After two contests at <a href="https://www.noi.cn/xw/2026-11-20/950421.shtml">winter camp</a>, six finalists defend their research.</span>
+                        </li>
+                        <li>
+                            <strong>IOI</strong>
+                            <span>Four of the six represent China at the next IOI.</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <h3>My experience</h3>
+                <p>I competed in OI for three years at Nanjing Foreign Language School. I&rsquo;m an experienced competitive programming coach at <a href="https://x-camp.academy/">X-Camp Academy</a>, where I teach students at levels ranging from USACO Bronze to US Camp and IOI.</p>
+            </section>
+        </main>
+
+        <footer>
+            &copy; Harry Huang. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
+        </footer>
+    </div>
+</body>
+</html>
