@@ -1,2 +1,3 @@
 # Keep camera originals out of the published site.
 /src/images/*.HEIC
+/src/images/Chill Portrait.JPG
